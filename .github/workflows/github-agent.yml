@@ -1,0 +1,29 @@
+name: GitHub Agent
+
+on:
+  issues:
+    types: [opened]
+  pull_request:
+    types: [opened, synchronize]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    if: |
+      github.actor != 'github-actions[bot]' &&
+      github.actor != 'dependabot[bot]' &&
+      (github.event_name != 'issue_comment' || !endsWith(github.actor, '[bot]'))
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shiertier/github-agent@main
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          openai_api_key: ${{ secrets.OPENAI_API_KEY }}
+          # opencode_bin: opencode
