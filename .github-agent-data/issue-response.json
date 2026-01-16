@@ -1,0 +1,13 @@
+{
+  "analysis": "This issue is not a bug report; it is an explicit request for a trivial change (add a smoke.txt file with content \"ok\") intended as an automation smoke test. The scope is clear, low-risk, and does not require design discussion. Approve the request and have the coding agent produce the minimal PR. Label as a feature/chore-type request; no further information needed.",
+  "issue_type": "feature",
+  "suggested_action": "approve",
+  "labels": {
+    "add": [
+      "feature"
+    ],
+    "remove": []
+  },
+  "reply_content": "这是个 smoke test。按你的要求，我会让 bot 提一个最小 PR：新增 `smoke.txt`，内容是 `ok`。\n\n下次别用 Issue 当待办清单：想要改动就直接提 PR。",
+  "requires_coding_agent": true
+}
