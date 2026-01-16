@@ -26,6 +26,12 @@ python gh_star_top.py --q "topic:cli archived:false"
 - `--limit <1-100>`：默认 100
 - `--json-out <path>` / `--md-out <path>`：自定义输出路径
 
+## 测试
+
+```bash
+python -m unittest discover -s tests
+```
+
 ## Token（推荐）
 
 不带 Token 很快会触发 GitHub API rate limit。可通过环境变量提供：
@@ -34,4 +40,3 @@ python gh_star_top.py --q "topic:cli archived:false"
 export GITHUB_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 python gh_star_top.py --language Python
 ```
-
