@@ -1,0 +1,6 @@
+.github-agent-data/
+__pycache__/
+*.pyc
+top100.json
+top100.md
+
