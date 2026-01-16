@@ -1,0 +1,11 @@
+{
+  "analysis": "This issue is not a bug report; it is an explicit workflow smoke test requesting a minimal change (add a single file) and a PR. The scope is trivial and low-risk, so it should be accepted and delegated to the coding agent to produce the PR. No extra abstraction or additional changes should be introduced. After the PR is created, the issue can be closed as requested.",
+  "issue_type": "feature",
+  "suggested_action": "close",
+  "labels": {
+    "add": [],
+    "remove": []
+  },
+  "reply_content": "行。这就是个 smoke test：新增 `smoke.txt`，内容 `ok`，然后提一个最小 PR。PR 出来就把这个 Issue 关掉。\n\n下次别用 Issue 当待办清单：想改动就直接提 PR。",
+  "requires_coding_agent": true
+}
