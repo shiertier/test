@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: shiertier/github-agent@main
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          github_token: ${{ secrets.AGENT_GITHUB_TOKEN }}
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
           openai_api_base: ${{ secrets.OPENAI_API_BASE }}
           model_name: gpt-5.2
