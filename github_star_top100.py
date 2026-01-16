@@ -75,6 +75,9 @@ def fetch_top_repos(query: str, *, timeout_seconds: int = DEFAULT_TIMEOUT_SECOND
     except json.JSONDecodeError as exc:
         raise RuntimeError(f"Invalid JSON response: {exc}") from exc
 
+    if not isinstance(payload, dict):
+        raise RuntimeError("Unexpected GitHub API response shape (payload is not an object)")
+
     items = payload.get("items", [])
     if not isinstance(items, list):
         raise RuntimeError("Unexpected GitHub API response shape (items is not a list)")
@@ -92,11 +95,14 @@ def fetch_top_repos(query: str, *, timeout_seconds: int = DEFAULT_TIMEOUT_SECOND
             or not isinstance(stargazers_count, int)
         ):
             continue
+        description = item.get("description")
+        if not isinstance(description, str):
+            description = ""
         repos.append(
             Repo(
                 full_name=full_name,
                 html_url=html_url,
-                description=(item.get("description") or "").strip(),
+                description=description.strip(),
                 stargazers_count=stargazers_count,
                 language=item.get("language") if isinstance(item.get("language"), str) else None,
             )
