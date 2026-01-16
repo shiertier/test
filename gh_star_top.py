@@ -174,11 +174,19 @@ def render_markdown(*, repos: list[Repo], query: str) -> str:
 
 
 def _write_text(path: Path, content: str) -> None:
-    path.write_text(content, encoding="utf-8", newline="\n")
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8", newline="\n")
+    except OSError as exc:
+        raise RuntimeError(f"Failed to write text output to {path}: {exc}") from None
 
 
 def _write_json(path: Path, payload: Any) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except OSError as exc:
+        raise RuntimeError(f"Failed to write JSON output to {path}: {exc}") from None
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
@@ -230,15 +238,13 @@ def main(argv: list[str]) -> int:
     try:
         response = github_search_repositories(query, token=token, limit=args.limit)
         repos = extract_repos(response)
+        json_payload = [repo.to_api_dict() for repo in repos]
+        markdown = render_markdown(repos=repos, query=query)
+        _write_json(args.json_out, json_payload)
+        _write_text(args.md_out, markdown)
     except RuntimeError as exc:
         print(str(exc), file=sys.stderr)
         return 1
-
-    json_payload = [repo.to_api_dict() for repo in repos]
-    markdown = render_markdown(repos=repos, query=query)
-
-    _write_json(args.json_out, json_payload)
-    _write_text(args.md_out, markdown)
 
     print(f"Wrote JSON: {args.json_out}", file=sys.stderr)
     print(f"Wrote Markdown: {args.md_out}", file=sys.stderr)
