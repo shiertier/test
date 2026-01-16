@@ -1,0 +1,11 @@
+{
+  "analysis": "This issue is a repo workflow smoke test requesting a trivial change (add a smoke.txt file with the content 'ok') and a PR. No bug report or meaningful product discussion. Approve the request, delegate PR creation to the coding agent, and close the issue after the PR lands.",
+  "issue_type": "feature",
+  "suggested_action": "approve",
+  "labels": {
+    "add": [],
+    "remove": []
+  },
+  "reply_content": "行。这是个 smoke test：我会让 bot 提一个最小 PR，只新增 `smoke.txt`，内容是 `ok`。\n\n做完就把这个 Issue 关掉。下次别用 Issue 当待办清单：想改动就直接提 PR。\n",
+  "requires_coding_agent": true
+}
