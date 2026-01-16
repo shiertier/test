@@ -131,7 +131,12 @@ def extract_repos(search_response: dict[str, Any]) -> list[Repo]:
     for item in items:
         if not isinstance(item, dict):
             continue
-        repos.append(Repo.from_api(item))
+        try:
+            repos.append(Repo.from_api(item))
+        except KeyError as exc:
+            raise RuntimeError(f"Unexpected repo schema: missing {exc.args[0]!r}.") from None
+        except (TypeError, ValueError) as exc:
+            raise RuntimeError(f"Unexpected repo schema: {exc}") from None
     return repos
 
 
